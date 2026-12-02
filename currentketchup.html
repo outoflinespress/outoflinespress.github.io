@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0d10">
+  <meta name="description" content="Current Ketchup — the catch-up on every Out of Lines Press book and game: coloring books, free packs, games, and how it all fits together.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>Current Ketchup — Out of Lines Press</title>
+<style>
+    :root {
+      color-scheme: dark light;
+      --page: #11151a;
+      --panel: #1a2027;
+      --panel-strong: #242b33;
+      --ink: #f8f5ed;
+      --muted: #c9cfd5;
+      --line: #3b434c;
+      --gold: #f1b84b;
+      --gold-ink: #171106;
+      --red: #ef5a4d;
+      --teal: #3ec6b8;
+      --shadow: 0 18px 42px rgba(0, 0, 0, .28);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #080b0e;
+        --panel: #11161b;
+        --panel-strong: #1a2026;
+        --ink: #fffdf7;
+        --muted: #c3c9cd;
+        --line: #343c44;
+        --gold: #f4bc50;
+        --red: #ff6658;
+        --shadow: 0 20px 50px rgba(0, 0, 0, .5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-size: 18px; line-height: 1.55; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .skip-link { position: fixed; left: 12px; top: -70px; z-index: 30; padding: 10px 14px; background: var(--gold); color: #111; font-weight: 700; }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(100% - 32px, 1120px); margin-inline: auto; }
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(8, 11, 14, .96); border-bottom: 1px solid var(--line); }
+    .nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin: 0; padding: 8px 0; list-style: none; }
+    .nav a { display: block; padding: 9px 10px; color: #f8f5ed; font-size: .92rem; font-weight: 700; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav a:focus-visible, .nav a:hover { color: var(--gold); }
+    .hero { padding: 48px 0 56px; border-bottom: 4px solid var(--gold); text-align: center; }
+    .hero-inner { max-width: 820px; margin-inline: auto; }
+    .hero-brand { margin: 0 0 10px; color: var(--gold); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; }
+    .hero h1 { margin: 0; font: 800 clamp(3.4rem, 15vw, 7.5rem)/.82 "Barlow Condensed", sans-serif; letter-spacing: -.04em; text-transform: uppercase; }
+    .hero h1 span { display: block; color: var(--gold); font-size: .84em; }
+    .hero p { max-width: 640px; margin: 24px auto 0; color: var(--muted); font-size: 1.08rem; }
+    .hero p strong { color: var(--ink); }
+    .hero-rule { display: block; width: 74px; height: 6px; margin: 26px auto 0; background: var(--red); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 13px 22px; border: 2px solid transparent; font-weight: 700; font-size: 1rem; line-height: 1.2; text-decoration: none; text-align: center; }
+    .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    .btn-gold { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+    .btn-gold:hover { background: transparent; color: var(--gold); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-red:hover { background: transparent; color: var(--red); }
+    .btn-teal { background: var(--teal); color: #06231f; border-color: var(--teal); }
+    .btn-teal:hover { background: transparent; color: var(--teal); }
+    .btn-dark { background: #121212; color: #fff; border-color: #121212; }
+    .btn-dark:hover { background: transparent; color: #121212; }
+    main section { scroll-margin-top: 70px; }
+    .section { padding: 60px 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { margin: 0; font: 800 clamp(2.4rem, 11vw, 4.4rem)/.9 "Barlow Condensed", sans-serif; letter-spacing: -.02em; text-transform: uppercase; }
+    .section-head p { max-width: 700px; margin: 12px 0 0; color: var(--muted); }
+    .count { color: var(--gold); }
+    .tag { display: inline-block; margin-bottom: 8px; padding: 4px 10px; font-weight: 700; font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; }
+    .tag-live { background: var(--teal); color: #06231f; }
+    .tag-soon { background: var(--panel-strong); color: var(--gold); border: 1px solid var(--line); }
+    .tag-free { background: var(--gold); color: var(--gold-ink); }
+    .featured { display: grid; gap: 28px; padding: 24px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .cover { overflow: hidden; background: var(--panel-strong); border: 1px solid var(--line); }
+    .cover img { width: 100%; aspect-ratio: 1275 / 1688; object-fit: cover; }
+    .featured .cover { max-width: 430px; margin-inline: auto; width: 100%; }
+    .book-copy h3 { margin: 0; font: 700 2rem/1.02 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .featured .book-copy h3 { font-size: clamp(2.2rem, 7vw, 3.2rem); }
+    .book-copy p { margin: 10px 0 0; color: var(--muted); font-size: 1rem; }
+    .book-copy .price-note { color: var(--ink); font-weight: 700; }
+    .book-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .fine { margin-top: 12px !important; font-size: .88rem !important; }
+    .catalog { display: grid; gap: 36px; margin-top: 8px; }
+    .book { width: min(100%, 430px); margin-inline: auto; }
+    .book .book-copy { padding: 17px 2px 0; }
+    .series + .series { margin-top: 54px; }
+    .series-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 22px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+    .series-title h3 { margin: 0; font: 700 1.9rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .series-title span { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+    .game-panel { display: grid; gap: 28px; padding: 28px 24px; background: #1a2027; border: 1px solid var(--line); border-top: 6px solid var(--red); box-shadow: var(--shadow); }
+    .game-panel h3 { margin: 0; font: 800 clamp(2.4rem, 9vw, 3.8rem)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .game-panel h3 span { color: var(--red); }
+    .game-panel p { color: var(--muted); margin: 12px 0 0; max-width: 560px; }
+    .game-facts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .game-facts li { padding: 12px 14px; background: rgba(255,255,255,.05); border: 1px solid var(--line); font-weight: 700; }
+    .game-facts li span { display: block; font-weight: 400; color: var(--muted); font-size: .92rem; margin-top: 2px; }
+    .color-panel { display: grid; gap: 28px; padding: 28px 24px; background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--teal); box-shadow: var(--shadow); }
+    .color-panel h3 { margin: 0; font: 800 clamp(2.4rem, 9vw, 3.8rem)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .color-panel h3 span { color: var(--teal); }
+    .color-panel p { color: var(--muted); margin: 12px 0 0; max-width: 560px; }
+    .ocean-panel { display: grid; gap: 28px; margin-top: 28px; padding: 28px 24px; background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--teal); box-shadow: var(--shadow); }
+    .ocean-panel h3 { margin: 0; font: 800 clamp(2.4rem, 9vw, 3.8rem)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .ocean-panel h3 span { color: var(--teal); }
+    .ocean-panel p { color: var(--muted); margin: 12px 0 0; max-width: 560px; }
+    .kittens-panel { display: grid; gap: 28px; margin-top: 28px; padding: 28px 24px; background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--gold); box-shadow: var(--shadow); }
+    .kittens-panel h3 { margin: 0; font: 800 clamp(2.4rem, 9vw, 3.8rem)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .kittens-panel h3 span { color: var(--gold); }
+    .kittens-panel p { color: var(--muted); margin: 12px 0 0; max-width: 560px; }
+    .mail-panel { display: grid; gap: 28px; margin-top: 28px; padding: 28px 24px; background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--gold); box-shadow: var(--shadow); }
+    .mail-panel h3 { margin: 0; font: 800 clamp(2.4rem, 9vw, 3.8rem)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .mail-panel h3 span { color: var(--gold); }
+    .mail-panel p { color: var(--muted); margin: 12px 0 0; max-width: 560px; }
+    .free-grid { display: grid; gap: 26px; }
+    .free-pack { display: flex; flex-direction: column; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+    .free-image { background: #f7f7f4; }
+    .free-image img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .free-pack:first-child .free-image img { object-fit: contain; }
+    .free-copy { display: flex; flex-direction: column; flex: 1; padding: 22px; }
+    .free-copy h3 { margin: 0; font: 700 1.75rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .free-copy p { margin: 10px 0 0; color: var(--muted); }
+    .free-copy .btn-wrap { margin-top: 18px; }
+    .about-grid { display: grid; gap: 30px; }
+    .emblem { width: min(68vw, 260px); margin-inline: auto; border-radius: 50%; border: 3px solid var(--gold); }
+    .about-copy h2, .contact h2 { margin: 0; font: 800 clamp(2.5rem, 11vw, 4.4rem)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .about-copy p, .contact p { color: var(--muted); }
+    .statement { color: var(--ink) !important; font-size: 1.22rem; font-weight: 700; }
+    .about-list { margin: 18px 0 0; padding-left: 20px; color: var(--muted); }
+    .about-list li + li { margin-top: 6px; }
+    .about-list strong { color: var(--ink); }
+    .contact { padding: 30px 24px; background: var(--gold); color: #121212; }
+    .contact p { color: #38322a; max-width: 640px; }
+    .contact .email-big { display: inline-block; margin-top: 6px; font-size: clamp(1.05rem, 4.5vw, 1.4rem); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    footer { padding: 32px 0 max(36px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); text-align: center; }
+    footer p { margin: 0; }
+    .footer-name { font: 700 1.35rem "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .footer-slogan { color: var(--gold); font-weight: 700; letter-spacing: .08em; }
+    .footer-links { margin-top: 10px !important; color: var(--muted); font-size: .92rem; }
+    .footer-links a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (min-width: 680px) {
+      .wrap { width: min(100% - 56px, 1120px); }
+      .nav a { padding-inline: 16px; font-size: 1rem; }
+      .hero { padding: 76px 0 84px; }
+      .section { padding: 84px 0; }
+      .featured { grid-template-columns: minmax(280px, .85fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 32px; }
+      .featured .cover { margin: 0; }
+      .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px 28px; }
+      .book { width: 100%; }
+      .game-panel { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); align-items: center; padding: 40px; }
+      .color-panel { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); align-items: center; padding: 40px; }
+      .ocean-panel { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); align-items: center; padding: 40px; }
+      .kittens-panel { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); align-items: center; padding: 40px; }
+      .mail-panel { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); align-items: center; padding: 40px; }
+      .free-grid { grid-template-columns: repeat(3, 1fr); }
+      .about-grid { grid-template-columns: 260px minmax(0, 1fr); align-items: center; }
+      .contact { padding: 44px; }
+    }
+    @media (min-width: 980px) {
+      .catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .featured { grid-template-columns: 360px minmax(0, 1fr); padding: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+  <style>
+    /* Current Ketchup page additions */
+    .doc p { color: var(--muted); }
+    .doc p strong, .doc li strong { color: var(--ink); }
+    .doc h3 { margin: 44px 0 14px; font: 700 1.9rem/1.05 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .doc h3:first-child { margin-top: 0; }
+    .doc ul, .doc ol { margin: 14px 0; padding-left: 24px; color: var(--muted); }
+    .doc li + li { margin-top: 10px; }
+    .doc li > ul, .doc li > ol { margin: 10px 0 4px; }
+    .doc hr { margin: 44px 0; border: 0; border-top: 1px solid var(--line); }
+    .doc a { text-decoration: underline; text-underline-offset: 3px; }
+    .doc a:hover, .doc a:focus-visible { color: var(--gold); }
+    .lede { max-width: 760px; margin: 0; color: var(--muted); font-size: 1.15rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the catch-up</a>
+  <nav class="nav" aria-label="Page sections">
+    <div class="wrap">
+      <ul>
+        <li><a href="https://outoflinespress.com/">Home</a></li>
+        <li><a href="#the-company">The company</a></li>
+        <li><a href="#the-books">Books</a></li>
+        <li><a href="#the-games">Games</a></li>
+        <li><a href="#how-it-all-fits-together">How it fits together</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <p class="hero-brand">Out of Lines Press</p>
+      <h1>Current <span>Ketchup</span></h1>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <p>The catch-up on every Out of Lines Press book and game — what&rsquo;s out, what&rsquo;s coming, and how it all fits together.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://outoflinespress.com/">Back to the homepage</a>
+        <a class="btn btn-outline" href="#the-books">See the books</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section" id="intro">
+      <div class="wrap">
+        <p class="lede">Everything about my Out of Lines Press books and games: what each one is, what it's about, how it plays or reads, and where it stands. Written December 1, 2026.</p>
+      </div>
+    </section>
+<section class="section" id="the-company">
+<div class="wrap">
+<div class="section-head"><h2>The company</h2></div>
+<div class="doc">
+<ul>
+<li><strong>Out of Lines Press</strong> — slogan: <strong>"Color Everything."</strong> A coloring book company.
+</li>
+<li><strong>Emblem:</strong> a photorealistic dinosaur judge riding a breaching shark, holding a constitution and a gavel. "OUT OF LINES" in the top ring, "COLORING BOOKS" in the bottom ring. The favorite background is a flooded courtroom. There is also a patch-style version of the emblem and a black-and-white coloring-page version that goes in every book.
+</li>
+<li><strong>Website:</strong> outoflinespress.com — live since November 25, 2026. It has the book buy links, the games, the coloring app, and a mailing list signup.
+</li>
+<li><strong>Domain:</strong> outoflinespress.com, registered September 26, 2026. It renews at $14.98 a year, auto-renew is off, and the manual renewal is due around September 2027.
+</li>
+<li><strong>Email:</strong> <a href="mailto:outoflinespress@gmail.com.">outoflinespress@gmail.com.</a> Contact email: <a href="mailto:contact@outoflinespress.com">contact@outoflinespress.com</a> (forwards to the Gmail, receive-only).
+</li>
+<li><strong>Mailing list:</strong> "Out of Lines Press" on Beehiiv, free plan. Subscribe page: <a href="https://kris-newsletter-86ef12.beehiiv.com/subscribe">https://kris-newsletter-86ef12.beehiiv.com/subscribe</a>
+</li>
+<li><strong>Publishing:</strong> Amazon KDP, set up November 18, 2026. Author name: Kristofer A Burger. Books are 8.5 x 11 inches, white paper, black-and-white interiors, bleed enabled, free KDP ISBN, AI use disclosed. Covers are matte on the animal/creature books and gloss on the monster book and the Trump satire book.
+</li>
+<li><strong>Launch plan:</strong> publish about 2 books a week once the launch starts, and wait until 4 books are done before launching. Finished 20-design books stay at 20 designs; new adult books are 25 designs; the kids book is 50 designs.
+</li>
+<li><strong>Publishing order:</strong> 1) Sons of Anarcreepy (monster book), 2) Underwater Creatures Part One (published), 3) Trump satire, 4) Air Creatures Part One. After that: Land Animals Part One and the 12 Missteps book.
+</li>
+<li>The company name isn't trademarked or state-cleared yet — publishing on KDP comes first, then LLC/trademark.
+</li>
+</ul>
+<hr>
+</div>
+</div>
+</section>
+<section class="section" id="the-books">
+<div class="wrap">
+<div class="section-head"><h2>The books</h2></div>
+<div class="doc">
+<h3>1. The creature coloring books — 9 books</h3>
+<p>A series of adult coloring books about real animals: underwater creatures, land animals, and flying animals, each in three parts. Every book has 20 different species, 20 designs. Each page shows one real creature front and center in its habitat, with a banner at the bottom giving the common name, the scientific name, and a short factual paragraph about it. Full-bleed design, 8.5 x 11, white paper, black-and-white interior, matte cover.</p>
+<ul>
+<li><strong>Underwater Creatures Part One — "Unbelievably Amazing Creatures Found in the Deep" — PUBLISHED November 21, 2026.</strong> On Amazon: <a href="https://www.amazon.com/dp/B0HSHPT1P5">https://www.amazon.com/dp/B0HSHPT1P5</a> (ASIN B0HSHPT1P5). This is the first book out and the only one published so far.
+</li>
+<li><strong>Underwater Creatures Part Two</strong> — 20 more species. Done, waiting in the publishing queue.
+</li>
+<li><strong>Underwater Creatures Part Three</strong> — 20 more species. Done, waiting in the publishing queue.
+</li>
+<li><strong>Land Animals Part One</strong> — 20 real land animals, same format. Done, waiting in the publishing queue; it is next after Air Creatures Part One.
+</li>
+<li><strong>Land Animals Part Two</strong> — 20 more species, no duplicates with Part One. Done, waiting in the publishing queue.
+</li>
+<li><strong>Land Animals Part Three</strong> — 20 more species. Done, waiting in the publishing queue.
+</li>
+<li><strong>Air Creatures (Flying Animals) Part One</strong> — 20 real flying animals, same format. Done, waiting in the publishing queue; it is fourth in the publishing order.
+</li>
+<li><strong>Air Creatures Part Two</strong> — 20 more species, no duplicates with Part One. Done, waiting in the publishing queue.
+</li>
+<li><strong>Air Creatures Part Three</strong> — 20 more species. Done, waiting in the publishing queue.
+</li>
+</ul>
+<h3>2. "Sons of Anarcreepy – Cryptids and Chrome" — the monster-biker book</h3>
+<ul>
+<li><strong>What it is:</strong> an adult coloring book of monsters on motorcycles — 20 monsters on bikes with city or highway scenery, in detailed realistic line art. This is adult coloring: detailed and gnarly, never cute or cartoon. It is first in the publishing order.
+</li>
+<li><strong>The 20 monsters:</strong> Leshy opens the book (slot 1) and the Demon closes it (slot 19). The 20th design, a giant spider on a bagger motorcycle, was blocked by the image tool's safety filter, so 19 were delivered and a replacement for the spider was offered.
+</li>
+<li><strong>Format:</strong> 40-page KDP interior, portrait layout, dark branded backs on the pages. Gloss cover, white paper, black-and-white interior, 8.5 x 11, bleed enabled.
+</li>
+<li><strong>Status:</strong> the finished v3 interior (40 pages) is ready, but the copy currently on KDP is an older version — the v3 re-upload is still to do. Whether the back cover gets a QR code linking to the Cryptids &amp; Chrome game is still undecided.
+</li>
+</ul>
+<h3>3. "SPOILER ALERT! A Coloring Book of Things He Said That Aren't True" — the Trump satire book</h3>
+<ul>
+<li><strong>What it is:</strong> a satire coloring book of debunked quotes — things Donald Trump said that aren't true. Each illustration is built around one of the quotes.
+</li>
+<li><strong>Format:</strong> 60-page interior with 29 illustrations, each with a blank back. Full-color wraparound cover with bleed. The cover includes a "COVFEFE" mandala redraw and three triptych panels redrawn at print resolution, with a 2x upscale pass before the PDF was built. Gloss cover.
+</li>
+<li><strong>Status:</strong> the print-ready KDP files are built. It is third in the publishing order.
+</li>
+</ul>
+<h3>4. "Halfway Past Darkness: 12 Steps Backwards" — the 12 Missteps book</h3>
+<ul>
+<li><strong>What it is:</strong> a satirical coloring book and parody playbook for a court-mandated, unrepentant soul doing malicious compliance in a church basement. Kris wrote all 12 missteps. It is a paid book, NOT a free download, and it is the anchor of a planned series about other "incorrect personal growth behaviors."
+</li>
+<li><strong>The art:</strong> 24 illustrations in boardwalk-caricature style (giant heads) — 12 doctrine illustrations (one per misstep) plus 12 companion "fallout" illustrations showing what happens because of each misstep.
+</li>
+<li><strong>The 12 missteps (Kris's words):</strong>
+<ol>
+<li><strong>The Deflection</strong> — it's never what you did, it's everyone overreacting.
+</li>
+<li><strong>The Coercion</strong> — only changing because someone forced you.
+</li>
+<li><strong>The Malicious Compliance</strong> — going through the motions.
+</li>
+<li><strong>The Victimhood Inventory</strong> — a detailed list of everyone else's wrongs.
+</li>
+<li><strong>The Blame Game</strong> — the pie chart: parents, boss, ex.
+</li>
+<li><strong>The Camouflage</strong> — learning from your mistakes so you can hide them better.
+</li>
+<li><strong>The Enabler Shakedown</strong> — "one last emergency loan, this time is different."
+</li>
+<li><strong>The Ghosting Roster</strong> — aggressively avoiding everyone you harmed.
+</li>
+<li><strong>The Non-Apology Apology</strong> — "I'm sorry you felt that way." "You know how I get."
+</li>
+<li><strong>The Martyrdom Maintenance</strong> — the program made me do it.
+</li>
+<li><strong>The Gaslight Meditation</strong> — selective memory, improved daily.
+</li>
+<li><strong>The Toxic Sponsor</strong> — sneak them a vape behind the community center.
+</li>
+</ol>
+</li>
+<li><strong>Status:</strong> NOT upload-ready yet. A few fixes are still open — a banner typo, a clipped banner, one open page slot, one picture to confirm — before it can go up on KDP. It comes after Land Animals Part One in the publishing order. The back of the book will have a "Play the Game" teaser page for the Fresh Start Unsupervised game.
+</li>
+</ul>
+<h3>5. The Fierio kids coloring book</h3>
+<ul>
+<li><strong>What it is:</strong> a kids coloring book starring Fierio, a cute baby dragon, doing everyday human things. For little kids: bold simple black-and-white line art, big open shapes, cute and friendly. The theme is everyday stuff — a dragon doing mundane human things — and imagination counts as everyday, so pretend play stays in. No holiday scenes.
+</li>
+<li><strong>Format:</strong> 50 designs, $10, 8.5 x 11, single-sided with blank backs (about 104 pages). Front matter is a title page, copyright page, a "Meet Fierio &amp; the Cats" intro, and a color test page.
+</li>
+<li><strong>The cat game:</strong> all 8 of Kris's real cats appear on EVERY page — 2 or 3 involved in the activity, the rest hiding in the background — as a find-and-count game ("can you find all 8 cats?"). Only live cats count. The cats are small relative to Fierio, which is what makes 8 per page work. Cat tells: Eggo is always highest up, Mask is the food goblin. In the book the cats go by their nicknames: Swipey (Swyper), Eggo (Diego), Chonks (Dora), Wizzle, Pitsy, Angelica, Loki, Mask.
+</li>
+<li><strong>The 50 pages, in order — a morning-to-bedtime story in 5 acts:</strong>
+<ul>
+<li><strong>Act 1: Morning Chaos (1–10):</strong> 1. Wake-Up Call — Fierio in bed with 8 cats wanting pets. 2. Toothpaste Disaster — brushing his fangs on a step stool, toothpaste foam everywhere. 3. Wardrobe Malfunction — getting dressed, t-shirt stuck over his horns, oversized sneakers. 4. Maze (activity page). 5. Lunchbox Duty — packing a lunchbox, accidentally sneezing a tiny puff of fire that toasts his sandwich. 6. Fitted Sheet Boss Fight — laundry day, tangled up in a fitted bedsheet. 7. Snack Raid — grocery run, cart piled dangerously high with snacks, kittens riding in the kid seat. 8. Cat Yard — Fierio trying to squeeze onto the top perch of the cat tree, bending the whole post while cats climb all over him. 9. Gardening — watering oversized flowers, accidentally blowing dandelion fluff everywhere. 10. Lemonade Stand — proudly running a crooked "Dragonade" stand while his tail knocks over a stack of cups and a cat steals a lemon.
+</li>
+<li><strong>Act 2: Midday Outdoor Adventures (11–22):</strong> 11. Skateboarding — knee pads on, helmet hopelessly jammed between his horns. 12. Playground — flying down a curly slide, wings tucked in. 13. Butterfly Hunt — chasing butterflies with a giant net, tripping over his own tail while the butterfly sits on the tip of his nose. 14. Maximum Irony — flying a kite (for a creature that literally has wings). 15. Pond Fishing — fishing by the pond with Angelica splashing right next to him. 16. Bubble Chaos — blowing giant bubbles, one accidentally filled with smoke, cats leaping to pop them. 17. Beach Day — sunglasses and arm floaties, building a massive sandcastle. 18. Connect-the-Dots (activity page). 19. Ice Cream Panic — triple-scoop cone leaning at a fatal angle and melting fast. 20. Picnic — checkered blanket, snacks, cats stealing bites. 21. Air Mail — flying over the house with a fearless cat riding on his back. 22. Tent Pitching — daytime camping setup, tangled in tent poles and tarp while curious woodland critters watch in judgment.
+</li>
+<li><strong>Act 3: Afternoon Pretend Play &amp; Creative Chaos (23–34):</strong> 23. Cardboard Pirate — pirate ship made of taped cardboard boxes, eyepatch and spyglass. 24. Playing Vet — stethoscope and doctor coat, giving a check-up to a deeply unimpressed kitten. 25. Tower of Doom — building a massive block tower while a cat lifts one paw to knock it over. 26. Artist Fierio — beret at an easel, painting a very flattering portrait of a cat. 27. Firefighter — helmet and water hose, cats holding the bucket. 28. Wizard Mode — oversized wizard hat jammed over his horns, waving a magic wand, only the real sparks and stars are accidentally puffing out of his nose instead of the wand. 29. Rockstar — shredding guitar or drums, musical notes exploding in the air. 30. Space Explorer — floating in zero gravity, giant bubble helmet (horns pressing against the glass), ringed planets behind him. 31. Soccer Match — kicking a soccer ball with the cats acting as chaotic defenders. 32. Scooter Race — zooming on a scooter against cats on mini-scooters. 33. Royal Dress-Up — wearing a tiny crown with cats in matching capes. 34. Hide and Seek — trying to hide behind a skinny tree with his giant tail sticking straight out.
+</li>
+<li><strong>Act 4: Late Afternoon, Weather &amp; Dinner Chaos (35–43):</strong> 35. Puddle Stomp — jumping in puddles in oversized rain boots, holding a tiny umbrella that covers his head but leaves his wings and tail completely soaked. 36. Leaf Pile Cannonball — mid-air cannonball dive into a giant pile of autumn leaves. 37. Snow Day — giant scarf and mittens, sticking a carrot nose on a snowman. 38. Road Trip — cats lounging in the back seat while Fierio squishes his wings into a seatbelt and presses his nose against the car window (Fierio is the passenger). 39. Tea Party — tiny table, stuffed animals, pinky way up, holding a microscopic teacup. 40. Cookie Chaos — chef hat and apron, flour everywhere, baking cookies with a tiny puff of fire. 41. Pizza Night — tossing dough way too high, toppings raining down everywhere. 42. Birthday Cake — leaning in to make a wish and accidentally re-lighting the candles with his breath. 43. Video Game Mode — cross-legged on the floor with a controller, bowl of popcorn getting raided by a cat.
+</li>
+<li><strong>Act 5: Evening Wind-Down &amp; Bedtime (44–50):</strong> 44. Board Game Night — Fierio looking baffled while a smug cat clearly wins the board game, dice and game pieces scattered everywhere. 45. Pillow Fight — feathers flying everywhere in an all-out pillow fight with the cats. 46. DIY S'mores — roasting a marshmallow on a stick using his own nose. 47. Bubble Bath — clawfoot tub overflowing with bubbles and rubber duckies, tiny puff of steam curling from his nose. 48. Blanket Fort — cozy inside a living room blanket fort, reading a storybook by flashlight. 49. Stargazing — lying flat on a blanket under a big starry sky with the cats. 50. Lights Out — curled up fast asleep in a sagging hammock piled with sleeping cats, bringing the whole book full circle from page 1.
+</li>
+</ul>
+</li>
+<li><strong>Style rules (locked):</strong> Fierio's belly scales are curved U-shapes (no stripes), his horns are smooth (no stripes or rings), and Fierio wears NO collar (collars are for cats).
+</li>
+<li><strong>Status:</strong> in progress, not published yet. The sample page (page 1, Fierio in bed with 8 cats) is approved and the style is locked. All 50 pages were remade in the new order in the v2 remake (November 18, 2026) at locked 8.5 x 11 portrait. Still open: page 10 (Lemonade Stand) has a tall ratio and will be letterboxed at print time, page 50 (Lights Out) has only 7 cats, and there is a ruling to make on the triangular spine/tail ridges (they appear on many pages while the body scales are U-shaped).
+</li>
+<li><strong>Ideas for next:</strong> a follow-up book called "Fierio's Big Feelings" (sooner rather than later), and a "Color Fierio" contest on the website where kids submit colored pages, people vote, and the top entry gets featured. Free sample pages will be given away as a lead magnet, like the other free packs.
+</li>
+</ul>
+<h3>6. Free packs on Google Play Books — 4 live</h3>
+<p>Free sample/bonus packs, all live on Google Play Books. They are lead magnets — freebies to get people into the books.</p>
+<ul>
+<li><strong>Fierio's Adventures</strong> — Google Play Books ID LaIjEgAAQBAJ
+</li>
+<li><strong>Spoiler Alert Bonus Pack</strong> — a free bonus pack tied to the Trump satire book. Google Play Books ID 7aAjEgAAQBAJ
+</li>
+<li><strong>The Journey to the People</strong> — Google Play Books ID gaEjEgAAQBAJ
+</li>
+<li><strong>Unbelievably Weird Creatures</strong> — Google Play Books ID xk4zEgAAQBAJ
+</li>
+</ul>
+<p>The fourth pack went live November 26, 2026, after Kris uploaded it personally.</p>
+<hr>
+</div>
+</div>
+</section>
+<section class="section" id="the-games">
+<div class="wrap">
+<div class="section-head"><h2>The games</h2></div>
+<div class="doc">
+<h3>1. Cryptids &amp; Chrome</h3>
+<ul>
+<li><strong>What it is:</strong> Kris's first game, built in Google AI Studio (November 20, 2026). A free 3D chase game set on a midnight highway, in the same monsters-on-motorcycles world as the "Sons of Anarcreepy" coloring book — cryptids (monsters) and chrome (bikes), riding the highway at night.
+</li>
+<li><strong>How it plays:</strong> it is a 3D driving/chase game you play in a browser — you ride the midnight highway with the cryptid bikers. The game has a hijack move for taking over another vehicle. A playtester (Henry) found the hijack control isn't working — that is a known bug, and a fix has been written but not yet applied.
+</li>
+<li><strong>Where to play:</strong> <a href="https://play.outoflinespress.com">https://play.outoflinespress.com</a> — it auto-deploys from the public code repository whenever changes are pushed. It is fully static and needs no API key to run.
+</li>
+<li><strong>Status:</strong> live. The game was updated November 22, and republishing the latest changes is still pending. Kris still needs to send a phone screen-recording of gameplay for a demo video.
+</li>
+</ul>
+<h3>2. Weird Underwater Creatures Eat Too</h3>
+<ul>
+<li><strong>What it is:</strong> a 2D isometric game tied to the underwater creatures book — you play an underwater creature, eating to grow.
+</li>
+<li><strong>How it plays:</strong> you pick one of five starter creatures, then eat smaller creatures to grow bigger. The growth you've earned is kept even when you die, so you keep building up across runs.
+</li>
+<li><strong>Where to play:</strong> <a href="https://outoflinespress.com/weird-underwater-game.html">https://outoflinespress.com/weird-underwater-game.html</a>
+</li>
+<li><strong>Status:</strong> live on the website.
+</li>
+</ul>
+<h3>3. Fierio &amp; the 8 Lost Kittens</h3>
+<ul>
+<li><strong>What it is:</strong> Kris's third game, built in Google AI Studio (November 26, 2026). A side-scrolling pixel platformer starring baby dragon Fierio. Fierio has to rescue his 8 kittens, one per stage, across 8 stages.
+</li>
+<li><strong>How it plays:</strong> you run and jump through side-scrolling platformer stages. The enemies are wind-up mice, which you stomp. Each stage has 10 treats to collect. At the end of each stage you rescue one kitten, and each rescued kitten unlocks a new ability for Fierio. Falling into a pit costs exactly 1 heart and respawns you (no chained falls). Joystick support was added November 27, 2026.
+</li>
+<li><strong>The 8 kittens, in stage order:</strong> Angelica, Wizzle, D da Baller, Swipey, Ego, Mask, Loki, Pitsy.
+</li>
+<li><strong>The ending:</strong> Pitsy chases a maple leaf (it used to be a feather).
+</li>
+<li><strong>Where to play:</strong> <a href="http://kittens.outoflinespress.com/">http://kittens.outoflinespress.com/</a> — note it is http for now, not https, because the site's security certificate is still being issued. Visitors see a Chrome "Site is not secure" warning until the certificate lands, and then the link switches to https.
+</li>
+<li><strong>Status:</strong> live. The pit-fall respawn is verified (exactly 1 heart per fall). Two things are still unverified and need Kris playing Stage 1 on their phone to check: the knockback fix, and the stomp.
+</li>
+</ul>
+<h3>4. Halfway Past Darkness: Fresh Start Unsupervised — the 12 Missteps game (in design, not built yet)</h3>
+<ul>
+<li><strong>What it is:</strong> a choose-your-own-adventure game about the relapse loop — the hardest part of getting clean, the part after rehab when nobody is watching anymore. It is the game version of the "Halfway Past Darkness: 12 Steps Backwards" coloring book, under the same "Halfway Past Darkness" brand. Kris says this may be the game that sells the idea behind the whole Out of Lines brand.
+</li>
+<li><strong>The pitch:</strong> you're out. No program, no schedule, no safety net. Every day the game hands you a random situation — a party invite, a call from your dealer, your ex changing the locks, a job interview, a girl you just met — and you pick a path, the responsible one or the fun one. Every choice feeds one of two things: your freedom or your reputation with the party crowd, and doing the right thing usually costs you friends. That's the double whammy. Push your luck too far and the dino judge bangs the gavel — jail, back to day one, lessons kept.
+</li>
+<li><strong>How it plays (core loop):</strong> one scenario a day, drawn at random from a deck. Each scenario offers a fork: the misstep path (the book's version) or the honest path (the real step underneath it). The game runs until an ending triggers — there is no fixed length. You can skip a day, but skipping is a bet: skipping a bad event earns good points, skipping a neutral or good event costs you with no offset, and facing a risky event and choosing well (like calling an Uber instead of driving drunk) earns good points too. Choice picks the situation; the system rolls the outcome — you control the decision, not the dice.
+</li>
+<li><strong>The meters:</strong> two main meters — freedom/responsibility vs. party respect. Every choice feeds one and starves the other. There is also a trouble level that drives jail risk: the number is shown only at the end, and while playing there is just a vague indicator (more cops around, friends acting weird). Nine value metrics profile what the player cares about: money, health, friends/loyalty, love, ambition, freedom, peace, overall happiness, and sense of control over their life. Control gates your options: when control drops, the world narrows and good choices stop appearing; when a choice works, control comes back and the world opens up. Looks is a player stat fed by money (clothes), health (fitness), and control (confidence) — it affects who pursues you or avoids you. Happiness is the gap between the life you have and the life you wanted — rich and miserable is a low score, enough and content is a high one.
+</li>
+<li><strong>The double whammy:</strong> choosing the responsible path often loses friends — the people who only liked the party version of you. The game shows it happening (a friend stops calling, an invite stops coming), not just counts it.
+</li>
+<li><strong>Jail:</strong> the ultimate whammy. When trouble maxes out, the dino judge bangs the gavel and you go back to day one, with your lessons kept.
+</li>
+<li><strong>Endings:</strong> 20 main endings, and none of them is the "right" one — the same ending can be the best life for one player and a nightmare for another. The best ending is "you've got enough": happy, a job you actually like, money covering needs plus some wants, and something to look forward to. The look-forward-to rewards scale in tiers: a concert is a spark, a pet is a companion, family or a new business is a whole life. Generic endings come fast on one-note play (all good or all bad, constantly) and are deliberately thin — "you live happily ever after" or "you died in a dumpster" — the letdown is the lesson. Great endings take longer and need honest, sustained, mixed play; you can't speedrun a life. Wealth in an ending can come from good sources (lottery, amazing job) or bad ones (drug dealing, bank robbery) — the game remembers how you got there. After 5 straight same-side choices, a character drops a hint about living a fuller life — a warning, not an ending.
+</li>
+<li><strong>Desires:</strong> the game learns what the player wants from gameplay and from goals discovered through in-game questioning (the judge asking "what are you working toward?", a friend asking "why'd you skip the party?"). Answers cost or commit you. Who asks is still undecided: the judge or the shark bailiff.
+</li>
+<li><strong>Friendship:</strong> friendship is per-character and feeds the friends/loyalty metric. The higher it is, the bigger the benefits AND the bigger the risks. Benefits: they vouch for you (judge, boss, group leader, new girl), lend you money, give you a place to crash, warn you about a bad party or a cop, introduce you to people, cover for you at work, tell you the truth, show up (hospital, court, the meeting), unlock options, bail you out. Costs: they ask more of you (loans, favors, rides, cover-ups), drag you into their trouble, expect you to party, enable you (a high-friendship enabler is the most dangerous person in the game), get hurt when you change, know your secrets, cost money and time, get jealous, rope you into drama, and can turn on you. Favors cost friendship: asking a high-friendship character for help draws the friendship down or creates a debt. Who matters as much as how much: high friendship with the wrong people gives party-flavored benefits and risks; with the right people it gives stability.
+</li>
+<li><strong>Romance:</strong> 18 girls you can meet. Each one can go three ways: you pursue her and wind up dating or marrying her; you strike out and never see her again; or you wrong her and she gains a grudge — and a grudge can trigger a random "she's back" revenge event later, at the worst possible moment. The eight wrongs that earn a grudge: refused her advances, offended her, broke up with her, cheated on her, gave her a rash, stole from her, sold her substances, cost her a job or items of value. The worse the wrong, the worse the ruin — she can show up at your job, tell your boss, key your car, spread rumors, crash your date, report you, or get you fired. Attraction runs both ways: her looks affect whether you pursue her, and your looks affect whether she pursues you or avoids you. Pregnancy is a chance outcome on the romance/party path, and a kid is permanent — new money pressure, new responsibility, new choices, and it feeds the family-tier endings. An ex isn't always a grudge: a friendly ex is one of the best allies in the game, and the friendly ex and the baby mama can be the same person.
+</li>
+<li><strong>The 18 romance girls (Event Scale / Looks):</strong> Valentina "Val" Cruz 86/95 (party/club), Bianca Rossi 80/88 (work event), Tiffany "Tiff" Lawson 78/92 (concert/party/online), Tara Kowalski 76/72 (Danny's sister, house party), Ivy Chen 74/80 (concert), Zoe Kim 74/84 (gym), Nadia Reyes 72/78 (hike), Hannah Brooks 70/74 (coffee shop), Kelsey Grant 68/70 (work), Mona Voss 66/75 (another bar), Amber Sullivan 66/86 (party), Sasha Bell 64/68 (online college classmate), Carmen Delgado 62/82 (diner/bar), Dana Whitaker 61/66 (TV night at the cousin's house), Rachel Cohen 60/65 (library/bookstore), Rita Sandoval 58/70 (laundromat/Walmart), Grace Nakamura 56/76 (clinic), Emily "Em" Foster 48/62 (meeting/newcomer).
+</li>
+<li><strong>The 30-character roster (Event Scale — higher means more events and more judgment; low-scale characters are anchors who barely move):</strong> Marcus "Mark" Delaney 95 (old dealer/party friend), Ronda 92 (the ex, changing the locks), Jess Moreno 90 (the girl from the party), Judge Marlow 88 (the dino judge), Danny "D" Kowalski 85 (best friend who parties), Priya Sharma 82 (online college advisor/classmate), Bailiff Brutus 80 (the shark bailiff), Cole McIvy 78 (coworker/work friend), Mama 70 (your mom), Ellis 68 (group leader), Beth 65 (your sister), Gina Torres 62 (gas station clerk), Alex 60 (the newcomer), Frank Doyle 58 (halfway house manager/landlord), Officer Ramirez 55 (the cop), Ms. Whitfield 50 (HR), Mr. Hendricks 48 (the boss), Uncle Ray 45 (relative with a truck), Melanie "Mel" Ortiz 42 (the ex's best friend), Pastor Greg 40 (church basement pastor), Sam 38 (the bartender), Wanda 35 (Walmart cashier/regular), Old Man Gus 30 (the neighbor), Dr. Patel 28 (court-ordered counselor), Whiskers 25 (the halfway house cat), Lena 22 (librarian/quiet coworker), Tommy 18 (the neighborhood kid), Biscuit 15 (the landlord's dog), Mrs. Alvarez 12 (elderly neighbor), Chair Guy 8 (the guy in the back row who never talks). Relationship tracks run from associate to girlfriend/boyfriend to best friend to fan to stalker on the close side, and from cooling off to harassing to ghosting on the distant side.
+</li>
+<li><strong>Locations:</strong> the core six are the halfway house (home base), party house, bar, work, courthouse, and meeting. Each location has several sub-locations, each with its own set of background images. When you switch locations you get at most 3 choices of where to be. Where you choose to be can cost you — at the courthouse, choosing the bathroom or outside smoking instead of the courtroom means you miss your hearing. Where you stand on screen is NOT your choice: your position follows your party reputation stat, drifting from the left toward the right as party reputation rises until you're standing with the party crowd. Sub-locations Kris defined so far: work — cubicle, break room, boss's office; home (the halfway house) — private room, kitchen, outside; Mama's house — living room, kitchen; bar — at the bar, booth, bathrooms, outside; party house — living room, kitchen, front porch, backyard; gas station — counter, pumps, bathrooms (Gina's counter: coffee, scratch-offs, small talk, local gossip, show invites). Smaller places (Walmart, laundromat, gym, diner, library/bookstore, clinic, church basement) are one-shot drop-ins. Street/car scenes (drives, traffic stops) and the courthouse and meeting scenes are still to be defined.
+</li>
+<li><strong>Chance:</strong> the scratch-off gamble at the gas station — you pick a ticket price ($1, $5, $10, or $20) and the system decides the outcome; win $1 or a million, or lose it. Driving around town is a random encounter table: accidentally hit a police car, meet a new girl, run into your old dealer — one choice, three totally different days. Parties roll attendance too: sometimes it's boring and no bad actors show up.
+</li>
+<li><strong>Presentation:</strong> visual-novel style — written options over a slightly animated still frame, in the book's boardwalk-caricature art (giant heads). The animation is subtle: head movement (tilts, nods, looks), arm movement (gestures, pointing, the gavel), and facial movement (expressions that shift) — enough that it's alive, not a still image. The face is the tell: a character's expression lets you guess what your choice is about to cost you before you make it. Thought bubbles are the choices you pick from; word bubbles are dialogue. "Ask more questions" and "avoid answering" are first-class options. If you just keep talking and never start a new event, the game lets you — small-talk scenes, time passing, their own small consequences. Scenes persist while characters walk in and out; wallflowering doesn't work — someone comes over and starts a conversation. All 48 characters are drawn in marker color as full-body portraits on white. The game cross-promotes the book with a "Check out the Coloring Book" nod.
+</li>
+<li><strong>The 12 scenario families:</strong> the same 12 missteps from the book drive the game's scenarios — The Deflection, The Coercion, The Malicious Compliance, The Victimhood Inventory, The Blame Game, The Camouflage, The Enabler Shakedown, The Ghosting Roster, The Non-Apology Apology, The Martyrdom Maintenance, The Gaslight Meditation, The Toxic Sponsor.
+</li>
+<li><strong>Status:</strong> in design, NOT built yet. The design is worked out and all 48 characters are drawn in color. Building it needs the Gemini API paid tier set up (at least $30 prepay), which Kris hasn't decided on yet. Still to plan: the full endings list, how many consistent choices trigger a generic ending, exact meter tuning, who asks the desire questions, and the street/car, courthouse, and meeting scenes.
+</li>
+</ul>
+<h3>5. The coloring app on the website</h3>
+<ul>
+<li><strong>What it is:</strong> a free coloring app on the website — four coloring pages you can color right in the browser.
+</li>
+<li><strong>Where to find it:</strong> <a href="https://outoflinespress.com/coloring-app.html">https://outoflinespress.com/coloring-app.html</a> — live since November 25, 2026, linked from the homepage. All four pages and all four fixes are complete.
+</li>
+</ul>
+<hr>
+</div>
+</div>
+</section>
+<section class="section" id="how-it-all-fits-together">
+<div class="wrap">
+<div class="section-head"><h2>How it all fits together</h2></div>
+<div class="doc">
+<ul>
+<li>The creature books, the monster book, the Trump satire book, and the 12 Missteps book are the paid coloring books, sold on Amazon through KDP. The Fierio kids book is the kids line. The four Google Play Books packs are free lead magnets.
+</li>
+<li>The games tie into the books: Cryptids &amp; Chrome is the monster book's game, Weird Underwater Creatures Eat Too is the underwater book's game, Fierio &amp; the 8 Lost Kittens is the kids book's game, and Fresh Start Unsupervised is the 12 Missteps book's game. The coloring app is free on the website.
+</li>
+<li>The whole brand is "Halfway Past Darkness" for the 12 Missteps book and game, and "Out of Lines Press" / "Color Everything" for everything else.
+</li>
+</ul>
+</div>
+</div>
+</section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p class="footer-name">Out of Lines Press</p>
+      <p class="footer-slogan">COLOR EVERYTHING</p>
+      <p class="footer-links"><a href="https://www.amazon.com/dp/B0HSHPT1P5" target="_blank" rel="noopener">Book on Amazon</a> &middot; <a href="https://kris-newsletter-86ef12.beehiiv.com/subscribe" target="_blank" rel="noopener">Join the mailing list</a> &middot; <a href="coloring-app.html">Color the Free Pack Online</a> &middot; <a href="weird-underwater-game.html">Play Weird Underwater Creatures Eat Too</a> &middot; <a href="http://kittens.outoflinespress.com/" target="_blank" rel="noopener">Play Fierio &amp; the 8 Lost Kittens</a> &middot; <a href="https://play.outoflinespress.com" target="_blank" rel="noopener">Play Cryptids &amp; Chrome</a> &middot; <a href="mailto:contact@outoflinespress.com">contact@outoflinespress.com</a> &middot; outoflinespress.com</p>
+    </div>
+  </footer>
+</body>
+</html>
